@@ -19,11 +19,11 @@ def show_login():
     """Show login form and return True if authenticated."""
     if 'authenticated' not in st.session_state:
         st.session_state.authenticated = False
-    
+
     if not st.session_state.authenticated:
         st.title("🔐 Acesso Restrito")
         st.info("Este app é privado. Por favor, faça login.")
-        
+
         col1, col2, col3 = st.columns([1, 2, 1])
         with col2:
             password = st.text_input(
@@ -31,14 +31,14 @@ def show_login():
                 type="password",
                 help="Digite a senha para acessar o app"
             )
-            
+
             if st.button("Entrar", type="primary", use_container_width=True):
                 if check_password(password):
                     st.session_state.authenticated = True
                     st.rerun()
                 else:
                     st.error("❌ Senha incorreta!")
-        
+
         st.stop()
-    
+
     return True

@@ -4,10 +4,10 @@ Solução mais simples para você e sua esposa usar de forma privada e gratuita.
 
 ## Por que Render?
 
-✅ **100% Gratuito** para uso pessoal  
-✅ **App Privado** - Não aparece em listagens públicas  
-✅ **Fácil de configurar** - 5 minutos  
-✅ **Sem cartão de crédito** necessário  
+✅ **100% Gratuito** para uso pessoal
+✅ **App Privado** - Não aparece em listagens públicas
+✅ **Fácil de configurar** - 5 minutos
+✅ **Sem cartão de crédito** necessário
 ⚠️ **Hiberna após 15min** de inatividade (mas acorda rápido)
 
 ## Passo a Passo (5 minutos)
