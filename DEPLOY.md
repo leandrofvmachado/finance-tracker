@@ -57,13 +57,39 @@ O Streamlit Cloud permite configurar:
 
 ## Observações Importantes
 
-### Banco de Dados
+### ⚠️ Banco de Dados SQLite - LIMITAÇÕES IMPORTANTES
 
-⚠️ **Atenção**: O banco de dados SQLite (`finance.db`) será criado no ambiente do Streamlit Cloud, mas **pode ser perdido** quando o app for reiniciado ou atualizado.
+**PROBLEMA CRÍTICO**: O banco de dados SQLite (`finance.db`) no Streamlit Cloud tem limitações sérias:
 
-Para produção, considere:
-- Usar um banco de dados remoto (PostgreSQL, MySQL, etc.)
-- Usar serviços como Supabase, PlanetScale, ou Railway para banco de dados persistente
+1. **Dados não persistem**: O sistema de arquivos é efêmero. Quando o app:
+   - Reinicia (após inatividade)
+   - É atualizado (novo deploy)
+   - É reiniciado pelo sistema
+   
+   **Todos os dados são perdidos!** 😱
+
+2. **Uso pessoal/teste**: SQLite funciona para testar a aplicação, mas você precisará reimportar os CSVs toda vez que o app reiniciar.
+
+3. **Soluções para produção**:
+
+   **Opção 1: Supabase (Recomendado - Gratuito)**
+   - PostgreSQL gratuito e confiável
+   - 500MB de armazenamento gratuito
+   - Fácil de configurar
+   - Passo a passo: https://supabase.com/docs/guides/database
+
+   **Opção 2: Turso (SQLite Distribuído)**
+   - SQLite compatível, mas com persistência
+   - Plano gratuito disponível
+   - https://turso.tech/
+
+   **Opção 3: Railway/PlanetScale**
+   - PostgreSQL/MySQL gerenciado
+   - Planos gratuitos disponíveis
+
+### Como Migrar para PostgreSQL/Supabase
+
+Se quiser persistência real, posso ajudar a migrar o código para usar PostgreSQL. Basta me avisar!
 
 ### Arquivos CSV
 
