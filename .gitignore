@@ -27,6 +27,8 @@ wheels/
 *.db
 *.sqlite
 *.sqlite3
+# Exception: allow finance.db to be tracked
+!finance.db
 
 # IDE
 .vscode/
